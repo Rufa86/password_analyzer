@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Password Analyzer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+<h2>Password Strength Analyzer</h2>
+<input type="password" id="password" placeholder="Enter password">
+<div class="bar">
+<div id="strength-bar"></div>
+</div>
+<p id="result"></p>
+</div>
+<script>
+const passwordInput = document.getElementById("password")
+passwordInput.addEventListener("input", () => {
+fetch("/check",{
+method:"POST",
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({password:passwordInput.value})
+})
+.then(res => res.json())
+.then(data => {
+const bar = document.getElementById("strength-bar")
+const result = document.getElementById("result")
+bar.style.width = (data.score*25)+"%"
+result.innerText = "Strength: "+data.level+" | Entropy: "+data.entropy+" | Leak: "+data.leak
+})
+})
+</script>
+</body>
+</html>
